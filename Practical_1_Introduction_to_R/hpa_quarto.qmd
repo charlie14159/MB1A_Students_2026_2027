@@ -1,0 +1,14 @@
+---
+title: "brain data summary"
+author: "Charlie Eccles"
+---
+I used data from the **Human Protein Atlas** to compare the number of proteins with elevated expresion in the forebrain in humans, mice, and pigs
+```{r}
+human_proteins <- sum(180, 110, 57, 83)
+mouse_proteins <- sum(55, 185, 98, 60)
+pig_proteins <- sum(109, 157, 31, 45)
+print(paste("humans had", human_proteins, ", pigs had ", pig_proteins, ", and mice had ", mouse_proteins))
+
+```
+overall, **humans** had the most proteins elevated in the forebrain
+
