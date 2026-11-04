@@ -1,0 +1,30 @@
+---
+title: "prac1_excercises"
+author: "Charlie Eccles"
+---
+```{r}
+#using functions 
+round(3.141592653589793, digits = 0)
+print(seq(1, 78, 13))
+```
+```{r}
+#argument order
+rep(5, 7)
+print(rep(x = 5, times = 7))
+```
+```{r}
+#variable types 
+variable_1 <- "greetings, mortal"
+variable_2 <- 56*784 - 28.86
+variable_3 <- TRUE 
+print(paste(variable_1, variable_2, variable_3))
+print(class(variable_1))
+print(class(variable_2))
+print(class(variable_3))
+```
+```{r}
+print(TRUE + TRUE)
+print(TRUE + FALSE)
+print(5 + TRUE) 
+```
+
