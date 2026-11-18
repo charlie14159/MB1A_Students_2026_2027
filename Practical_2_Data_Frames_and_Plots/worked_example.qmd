@@ -33,3 +33,31 @@ bird_migration_exc <- bird_migraton_selected |> filter(Site != "Spain")
 breed_sites_exc <- breed_sites_select |> filter(Site != "Spain")
 ```
 
+```{r}
+migration_grouped <- bird_migration_exc |> group_by(Site)
+glimpse(migration_grouped)
+migration_summary <- migration_grouped |> 
+  summarise(
+    Stopover_Latitude = median(Stopover_Latitude, na.rm = TRUE),
+    Stopover_Longitude = median(Stopover_Longitude, na.rm = TRUE),
+    Iberian_Latitude = median(Iberian_Latitude, na.rm = TRUE),
+    Iberian_Longitude = median(Iberian_Longitude, na.rm = TRUE),
+    Westmost_Latitude = median(Westmost_Latitude, na.rm = TRUE),
+    Westmost_Longitude = median(Westmost_Longitude, na.rm = TRUE),
+    Winter_Latitude = median(Winter_Latitude, na.rm = TRUE),
+    Winter_Longitude = median(Winter_Longitude, na.rm = TRUE)
+  )
+combined_bird_data <- full_join(bird_migration_exc, migration_summary)
+
+```
+```{r}
+combined_bird_piv <- combined_bird_data |>
+  pivot_longer(
+    cols = ends_with(c("_Longitude", "_Latitude")),
+    names_sep = "_",
+    names_to = c("Location_Type", ".value")
+  )
+
+gt(combined_bird_piv)
+```
+
