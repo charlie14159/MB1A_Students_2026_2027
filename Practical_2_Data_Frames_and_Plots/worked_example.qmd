@@ -1,0 +1,35 @@
+---
+title: "worked_example"
+---
+
+```{r}
+library(gt)
+library(tidyverse)
+library(maps)
+
+breed_sites <- read_csv("data/breeding_site_locations.csv")
+gt(breed_sites)
+```
+```{r}
+colnames(breed_sites)
+glimpse(dim(breed_sites))
+connectivity <- read.csv("data/migratory_connectivity_dataset.csv")
+gt(head(connectivity))
+glimpse(connectivity)
+```
+```{r}
+breed_sites_select <- breed_sites |> 
+  select(Site, Longitude, Latitude)|>
+  distinct()|>
+  rename(Breeding_Longitude = Longitude, Breeding_Latitude = Latitude)
+gt(breed_sites_select)
+```
+```{r}
+bird_migraton_selected <- connectivity |> 
+  select( Site, winterLongitude, winterLatitude, pslon, pslat, iblon, iblat, awestlon, awestlat) |>
+  distinct()|>
+  rename(Winter_Longitude = winterLongitude, Winter_Latitude = winterLatitude, Stopover_Latitude = pslat, Stopover_Longitude = pslon, Westmost_Longitude = awestlon, Westmost_Latitude = awestlat, Iberian_Latitude = iblat, Iberian_Longitude = iblon)
+bird_migration_exc <- bird_migraton_selected |> filter(Site != "Spain")
+breed_sites_exc <- breed_sites_select |> filter(Site != "Spain")
+```
+

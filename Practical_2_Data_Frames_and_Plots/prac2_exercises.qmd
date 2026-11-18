@@ -1,0 +1,13 @@
+---
+title: "Practical_2_Data_Frames_and_Plots/prac2_exercises"
+---
+
+```{r}
+input_vec <- c(5, -10, 4, -3)
+round_abs_mean <- mean(input_vec) |>
+  abs()|>
+  round()
+print(round_abs_mean)
+
+```
+
