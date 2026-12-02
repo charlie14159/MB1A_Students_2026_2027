@@ -71,3 +71,28 @@ write_csv(spring, "output/birds_spring.csv")
 write_csv(autumn, "output/birds_autumn.csv")
 ```
 
+
+```{r}
+min_long <- spring |>
+  pull(Longitude)|>
+  min()
+max_long<- spring |>
+  pull(Longitude)|>
+  max()
+min_lat <- spring |>
+  pull(Latitude)|>
+  min()
+max_lat<- spring |>
+  pull(Latitude)|>
+  max()
+print(paste(max_long, max_lat, min_long, min_lat))
+ggplot(spring, aes(x = Longitude, y = Latitude, colour = Site)) +
+         geom_point() +
+  annotation_borders(linewidth = 0.15) +
+  coord_quickmap(
+    xlim = c(-25, 29),
+    ylim = c(-10, 55)
+  )
+
+```
+
