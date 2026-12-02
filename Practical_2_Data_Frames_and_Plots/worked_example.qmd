@@ -60,4 +60,14 @@ combined_bird_piv <- combined_bird_data |>
 
 gt(combined_bird_piv)
 ```
+```{r}
+autumn <- combined_bird_piv |>
+  filter(Location_Type %in% c("Breeding", "Iberian", "Westmost", "Winter"))
+gt(autumn)
+spring <- combined_bird_piv |>
+  filter(Location_Type %in% c("Breeding", "Stopover", "Winter"))
+gt(spring)
+write_csv(spring, "output/birds_spring.csv")
+write_csv(autumn, "output/birds_autumn.csv")
+```
 
